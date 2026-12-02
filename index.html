@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>찬양 가사 웹 검색</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>찬양 가사 웹 검색</h1>
+      <form id="search-form" role="search" hidden>
+        <label for="query">찬양 제목</label>
+        <div class="search-controls">
+          <input id="query" type="search" placeholder="예: 오늘 이곳에 계신 성령님" autocomplete="off" maxlength="150" required>
+          <button id="search" class="primary" type="submit">가사 찾기</button>
+        </div>
+      </form>
+    </div>
+  </header>
+  <main class="container">
+    <section id="install-help" class="install-help" aria-labelledby="install-heading">
+      <h2 id="install-heading">크롬에서 한 번 설치하세요</h2>
+      <ol>
+        <li>ZIP 파일을 압축 풀어요.</li>
+        <li>크롬 주소창에 <code>chrome://extensions</code>를 입력하고 <strong>개발자 모드</strong>를 켜요.</li>
+        <li><strong>압축해제된 확장 프로그램을 로드합니다</strong>를 눌러 <code>manifest.json</code>이 든 <strong>찬양 가사 웹검색</strong> 폴더를 선택해요.</li>
+        <li>크롬 상단의 확장 프로그램 메뉴에서 <strong>찬양 가사 웹 검색</strong>을 누르면 검색 화면이 열려요.</li>
+      </ol>
+    </section>
+    <p id="status" role="status" aria-live="polite" hidden>제목을 입력하면 웹에서 곡을 찾아 가사를 가져와요.</p>
+    <section id="lyrics-panel" aria-labelledby="lyrics-heading" hidden>
+      <div class="toolbar">
+        <div>
+          <h2 id="lyrics-heading">가사</h2>
+          <div id="song-details" hidden>
+            <strong id="song-title"></strong>
+            <span id="artist"></span>
+          </div>
+        </div>
+        <button id="copy" class="primary" type="button" disabled>가사 복사</button>
+      </div>
+      <textarea id="lyrics" aria-label="복사할 가사" spellcheck="false" placeholder="검색한 곡의 가사가 여기에 표시돼요." readonly></textarea>
+      <footer>
+        <a id="source" target="_blank" rel="noopener noreferrer" hidden></a>
+        <p id="copy-status" role="status" aria-live="polite"></p>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

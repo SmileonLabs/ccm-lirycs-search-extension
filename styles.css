@@ -1,0 +1,52 @@
+:root {
+  --ink: #172a36;
+  --muted: #536773;
+  --paper: #fff;
+  --background: #ecf2f2;
+  --border: #cbd9dc;
+  --accent: #dcf4a0;
+  --accent-hover: #cced81;
+  --focus: #145c87;
+  font: 1rem/1.55 "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--background); color: var(--ink); }
+h1, h2, p { margin: 0; }
+.container { width: min(790px, calc(100% - 36px)); margin-inline: auto; }
+header { background: var(--ink); color: var(--paper); padding: 43px 0 31px; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.18; letter-spacing: -.065em; }
+h2 { font-size: 1.22rem; letter-spacing: -.035em; }
+form { margin-top: 23px; }
+label { display: block; margin-bottom: 6px; font-size: .9rem; font-weight: 700; }
+.search-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+button, input, textarea { font: inherit; }
+button, input { min-height: 46px; border: 1px solid transparent; border-radius: 8px; padding: 8px 13px; }
+input { min-width: 0; color: var(--ink); background: var(--paper); }
+button { cursor: pointer; color: var(--ink); padding-inline: 18px; font-weight: 700; }
+.primary { background: var(--accent); }
+.primary:hover { background: var(--accent-hover); }
+button:disabled { color: var(--muted); background: #e5eded; cursor: default; }
+main { padding-block: 20px 32px; }
+#status { min-height: 1.6em; margin-bottom: 10px; color: var(--muted); overflow-wrap: anywhere; }
+section { background: var(--paper); border: 1px solid var(--border); border-radius: 12px; }
+.install-help { padding: 18px 19px; overflow-wrap: anywhere; }
+.install-help ol { margin: 10px 0 0; padding-inline-start: 1.4em; }
+.install-help li + li { margin-top: 5px; }
+.install-help code { background: var(--background); border-radius: 4px; padding: 2px 4px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 13px 16px; border-bottom: 1px solid var(--border); }
+#song-details { margin-top: 4px; overflow-wrap: anywhere; }
+#artist { color: var(--muted); font-size: .92rem; margin-inline-start: .3em; }
+textarea { display: block; width: calc(100% - 32px); min-height: 320px; margin: 14px 16px 0; background: #fbfdfc; color: var(--ink); border: 1px solid var(--border); border-radius: 8px; resize: vertical; padding: 13px; line-height: 1.7; }
+textarea::placeholder { color: var(--muted); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 14px; min-height: 39px; padding: 8px 16px; color: var(--muted); font-size: .9rem; }
+a { color: var(--focus); text-underline-offset: 3px; }
+:is(button, input, textarea, a):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+header :is(button, input):focus-visible { outline-color: var(--accent); }
+@media (max-width: 520px) {
+  header { padding-block: 29px 23px; }
+  main { padding-top: 15px; }
+  textarea { min-height: 250px; }
+  button { padding-inline: 12px; }
+}

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "찬양 가사 웹 검색",
+  "description": "찬양 제목을 웹에서 검색하고 공개 곡 페이지의 가사만 복사합니다.",
+  "version": "1.0.1",
+  "permissions": ["scripting"],
+  "host_permissions": [
+    "https://search.naver.com/*",
+    "https://music.bugs.co.kr/*",
+    "https://www.genie.co.kr/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "찬양 가사 웹 검색"
+  }
+}
